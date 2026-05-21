@@ -1,57 +1,3 @@
-resource "cloudflare_dns_record" "root" {
-  zone_id = var.cloudflare_zone_id
-  content = "172.232.99.150"
-  name    = "isujith.dev"
-  proxied = true
-  ttl     = 1
-  type    = "A"
-}
-
-resource "cloudflare_dns_record" "cv" {
-  zone_id = var.cloudflare_zone_id
-  content = "172.232.99.150"
-  name    = "cv.isujith.dev"
-  proxied = true
-  ttl     = 1
-  type    = "A"
-}
-
-resource "cloudflare_dns_record" "uk" {
-  zone_id = var.cloudflare_zone_id
-  content = "172.232.99.150"
-  name    = "uk.isujith.dev"
-  proxied = true
-  ttl     = 1
-  type    = "A"
-}
-
-resource "cloudflare_dns_record" "argo" {
-  zone_id = var.cloudflare_zone_id
-  content = "172.232.99.150"
-  name    = "argo.isujith.dev"
-  proxied = true
-  ttl     = 1
-  type    = "A"
-}
-
-resource "cloudflare_dns_record" "prometheus" {
-  zone_id = var.cloudflare_zone_id
-  content = "172.232.99.150"
-  name    = "prometheus.isujith.dev"
-  proxied = true
-  ttl     = 1
-  type    = "A"
-}
-
-resource "cloudflare_dns_record" "grafana" {
-  zone_id = var.cloudflare_zone_id
-  content = "172.232.99.150"
-  name    = "grafana.isujith.dev"
-  proxied = true
-  ttl     = 1
-  type    = "A"
-}
-
 resource "cloudflare_dns_record" "mandrill" {
   zone_id = var.cloudflare_zone_id
   content = "mandrill_verify.yi94aWK89PU7d7hVDxkPSQ"
@@ -90,15 +36,6 @@ resource "cloudflare_dns_record" "discord" {
   name    = "_discord.isujith.dev"
   ttl     = 3600
   type    = "TXT"
-}
-
-resource "cloudflare_dns_record" "wisecow" {
-  zone_id = var.cloudflare_zone_id
-  content = "172.232.99.150"
-  name    = "wisecow.isujith.dev"
-  proxied = true
-  ttl     = 1
-  type    = "A"
 }
 
 resource "cloudflare_dns_record" "e2e" {
