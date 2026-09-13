@@ -1,35 +1,3 @@
-resource "cloudflare_dns_record" "mandrill" {
-  zone_id = var.cloudflare_zone_id
-  content = "mandrill_verify.yi94aWK89PU7d7hVDxkPSQ"
-  name    = "isujith.dev"
-  ttl     = 3600
-  type    = "TXT"
-}
-
-resource "cloudflare_dns_record" "mandrill_mte1" {
-  zone_id = var.cloudflare_zone_id
-  content = "dkim1.mandrillapp.com"
-  name    = "mte1._domainkey.isujith.dev"
-  ttl     = 3600
-  type    = "CNAME"
-}
-
-resource "cloudflare_dns_record" "mandrill_mte2" {
-  zone_id = var.cloudflare_zone_id
-  content = "dkim2.mandrillapp.com"
-  name    = "mte2._domainkey.isujith.dev"
-  ttl     = 3600
-  type    = "CNAME"
-}
-
-resource "cloudflare_dns_record" "mandrill_dmarc" {
-  zone_id = var.cloudflare_zone_id
-  content = "v=DMARC1; p=none;"
-  name    = "_dmarc.isujith.dev"
-  ttl     = 3600
-  type    = "TXT"
-}
-
 resource "cloudflare_dns_record" "discord" {
   zone_id = var.cloudflare_zone_id
   content = "dh=ae86f380afa461843a109b2bced4a3b8484b842a"
@@ -38,47 +6,39 @@ resource "cloudflare_dns_record" "discord" {
   type    = "TXT"
 }
 
-resource "cloudflare_dns_record" "e2e" {
-  zone_id = var.cloudflare_zone_id
-  content = "172.232.99.150"
-  name    = "e2e.isujith.dev"
-  proxied = true
-  ttl     = 1
-  type    = "A"
+# Zoho Mail (India) inbound mail servers
+resource "cloudflare_dns_record" "mx" {
+  zone_id  = var.cloudflare_zone_id
+  content  = "mx.zoho.in"
+  name     = "isujith.dev"
+  priority = 10
+  ttl      = 3600
+  type     = "MX"
 }
 
-resource "cloudflare_dns_record" "dsip" {
-  zone_id = var.cloudflare_zone_id
-  content = "212.2.255.171"
-  name    = "dsip.isujith.dev"
-  proxied = false
-  ttl     = 3600
-  type    = "A"
+resource "cloudflare_dns_record" "mx2" {
+  zone_id  = var.cloudflare_zone_id
+  content  = "mx2.zoho.in"
+  name     = "isujith.dev"
+  priority = 20
+  ttl      = 3600
+  type     = "MX"
 }
 
-resource "cloudflare_dns_record" "api_dsip" {
-  zone_id = var.cloudflare_zone_id
-  content = "212.2.255.171"
-  name    = "api.dsip.isujith.dev"
-  proxied = false
-  ttl     = 3600
-  type    = "A"
+resource "cloudflare_dns_record" "mx3" {
+  zone_id  = var.cloudflare_zone_id
+  content  = "mx3.zoho.in"
+  name     = "isujith.dev"
+  priority = 50
+  ttl      = 3600
+  type     = "MX"
 }
 
-resource "cloudflare_dns_record" "frp" {
+# Zoho Mail SPF
+resource "cloudflare_dns_record" "spf" {
   zone_id = var.cloudflare_zone_id
-  content = "212.2.250.212"
-  name    = "frp.isujith.dev"
-  proxied = false
+  content = "v=spf1 include:zoho.in ~all"
+  name    = "isujith.dev"
   ttl     = 3600
-  type    = "A"
-}
-
-resource "cloudflare_dns_record" "frp_wc" {
-  zone_id = var.cloudflare_zone_id
-  content = "212.2.250.212"
-  name    = "*.frp.isujith.dev"
-  proxied = false
-  ttl     = 3600
-  type    = "A"
+  type    = "TXT"
 }
