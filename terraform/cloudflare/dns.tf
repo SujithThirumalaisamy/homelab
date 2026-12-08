@@ -52,3 +52,13 @@ resource "cloudflare_dns_record" "tools" {
   ttl     = 1
   type    = "CNAME"
 }
+
+# Old address, redirects to tools.isujith.dev
+resource "cloudflare_dns_record" "investment_tools" {
+  zone_id = var.cloudflare_zone_id
+  content = "079aae4427030840.vercel-dns-017.com"
+  name    = "investment-tools.isujith.dev"
+  proxied = false
+  ttl     = 1
+  type    = "CNAME"
+}
