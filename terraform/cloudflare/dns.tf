@@ -42,3 +42,13 @@ resource "cloudflare_dns_record" "spf" {
   ttl     = 3600
   type    = "TXT"
 }
+
+# tools.isujith.dev is hosted on Vercel, which needs the record unproxied
+resource "cloudflare_dns_record" "tools" {
+  zone_id = var.cloudflare_zone_id
+  content = "079aae4427030840.vercel-dns-017.com"
+  name    = "tools.isujith.dev"
+  proxied = false
+  ttl     = 1
+  type    = "CNAME"
+}
